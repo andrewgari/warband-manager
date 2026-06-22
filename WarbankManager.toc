@@ -1,0 +1,12 @@
+## Interface: 120007
+## Title: WarbankManager
+## Notes: Automates item and gold management with your Warbank.
+## Author: You
+## Version: 1.0.0
+## SavedVariables: WarbankManagerDB
+
+embeds.xml
+
+Core.lua
+Config.lua
+Logic.lua
