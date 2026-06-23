@@ -31,7 +31,7 @@ end
 local function Control_OnDrop(frame)
     local infoType, itemID, itemLink = GetCursorInfo()
     if infoType == "item" then
-        frame.obj:Fire("OnValueChanged", itemID)
+        frame.obj:Fire("OnEnterPressed", itemID)
         ClearCursor()
     end
 end
@@ -148,8 +148,9 @@ function WarbankManager:SetupConfig()
                         order = 2,
                         get = function() return "" end,
                         set = function(_, itemID)
-                            if itemID then
-                                self.db.global.targetItems[itemID] = 1
+                            local id = tonumber(itemID)
+                            if id then
+                                self.db.global.targetItems[id] = 1
                                 LibStub("AceConfigRegistry-3.0"):NotifyChange("WarbankManager")
                             end
                         end,
@@ -181,8 +182,9 @@ function WarbankManager:SetupConfig()
                         order = 2,
                         get = function() return "" end,
                         set = function(_, itemID)
-                            if itemID then
-                                self.db.global.blacklist[itemID] = true
+                            local id = tonumber(itemID)
+                            if id then
+                                self.db.global.blacklist[id] = true
                                 LibStub("AceConfigRegistry-3.0"):NotifyChange("WarbankManager")
                             end
                         end,
@@ -230,8 +232,9 @@ function WarbankManager:SetupConfig()
                         disabled = function() return not self.db.profile.useOverride end,
                         get = function() return "" end,
                         set = function(_, itemID)
-                            if itemID and self.db.profile.useOverride then
-                                self.db.profile.targetItems[itemID] = 1
+                            local id = tonumber(itemID)
+                            if id and self.db.profile.useOverride then
+                                self.db.profile.targetItems[id] = 1
                                 LibStub("AceConfigRegistry-3.0"):NotifyChange("WarbankManager")
                             end
                         end,
